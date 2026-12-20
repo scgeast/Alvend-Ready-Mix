@@ -16,7 +16,10 @@ function app() {
     /* ─────────── STATE ─────────── */
     fatalError: '',
     isLoading: false,
-    sidebarOpen: true,
+    /* Sidebar terbuka secara default hanya di layar desktop.
+       Di layar HP (≤768px) sidebar mulai dalam kondisi TERTUTUP. */
+    sidebarOpen: !(typeof window !== 'undefined' && window.matchMedia
+                   && window.matchMedia('(max-width: 768px)').matches),
     page: 'dashboard',
     toast: '', toastType: 'success',
     loginError: '',
@@ -143,6 +146,20 @@ function app() {
     async init() {
       this.ensureDeveloperAccount();
       this.applyTheme();
+
+      /* ─── Sidebar responsif ───
+         Saat ukuran/orientasi layar berubah (mis. HP diputar), sidebar
+         ikut menyesuaikan: layar HP (≤768px) → tertutup, desktop → terbuka. */
+      if (typeof window !== 'undefined' && window.matchMedia) {
+        const mq = window.matchMedia('(max-width: 768px)');
+        const syncSidebarViewport = (e) => { this.sidebarOpen = !e.matches; };
+        if (typeof mq.addEventListener === 'function') {
+          mq.addEventListener('change', syncSidebarViewport);
+        } else if (typeof mq.addListener === 'function') {
+          mq.addListener(syncSidebarViewport); // Safari lama
+        }
+      }
+
       try {
         await this.reload();
       } catch (e) {
@@ -686,10 +703,25 @@ function app() {
       this.toast = m; this.toastType = type;
       setTimeout(() => this.toast = '', 3000);
     },
+    /* ─────────── RESPONSIVE SIDEBAR (LAYAR HP) ─────────── */
+    isMobileView() {
+      /* Breakpoint sama dengan CSS responsive.css: HP = lebar layar ≤768px */
+      if (typeof window === 'undefined') return false;
+      if (window.matchMedia) return window.matchMedia('(max-width: 768px)').matches;
+      return window.innerWidth <= 768;
+    },
+    closeSidebarOnMobile() {
+      /* Tutup sidebar HANYA di layar HP — di desktop tetap terbuka */
+      if (this.isMobileView()) this.sidebarOpen = false;
+    },
+
     async nav(page) {
       const previousPage = this.page;
       this.page = page;
       this.toast = '';
+      /* Di layar HP: setelah user memilih salah satu menu, sidebar
+         otomatis tertutup agar tampilan halaman yang dibuka terlihat penuh. */
+      this.closeSidebarOnMobile();
       if (this.currentUser && page !== previousPage) {
         await appendActivityLogAsync(this.currentUser, 'Membuka menu: ' + (this.pageTitle || page));
         this.loginLogs = await pruneActivityLogsAsync();
