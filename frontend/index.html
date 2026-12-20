@@ -112,10 +112,6 @@
   <template x-if="currentUser">
     <div class="app-wrapper">
 
-      <!-- Overlay gelap di belakang sidebar — khusus layar HP (klik untuk menutup sidebar) -->
-      <div class="sidebar-overlay" x-show="sidebarOpen" x-transition.opacity.duration.200ms
-           @click="sidebarOpen=false" aria-hidden="true"></div>
-
       <!-- ─────── SIDEBAR ─────── -->
       <aside :class="sidebarOpen?'sidebar':'sidebar collapsed'">
         <div class="sidebar-header">
