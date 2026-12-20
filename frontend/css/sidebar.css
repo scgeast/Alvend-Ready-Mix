@@ -28,6 +28,17 @@
   border-right: none;
 }
 
+/* Overlay gelap di belakang sidebar saat terbuka.
+   Default disembunyikan — hanya diaktifkan di layar HP (lihat responsive.css). */
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, .48);
+  z-index: 999;
+  cursor: pointer;
+}
+
 .sidebar-header {
   padding: 20px 20px 18px;
   background: linear-gradient(145deg, #8E1515, #C62828 60%, #E53935);
