@@ -39,18 +39,20 @@ button, .btn-primary, .btn-secondary, .btn-success, .btn-danger, .btn-warning { 
 
 @media (max-width: 768px) {
   body { font-size: 14px; }
-  .sidebar {
+  /* Selector .app-wrapper .sidebar dipakai agar spesifisitasnya setara
+     dengan rule dasar di sidebar.css (z-index: 100) dan MENGALAHKAN-nya.
+     1001 = di atas topbar (900) → SEMUA menu sidebar bisa diklik di HP
+     (tidak ada overlay/element lain yang menghalangi). */
+  .sidebar,
+  .app-wrapper .sidebar {
     width: 100% !important;
     max-width: 290px;
-    z-index: 1000;
+    z-index: 1001;
     transform: translateX(-100%);
     box-shadow: 18px 0 40px rgba(15, 23, 42, .18);
   }
   .sidebar.mobile-open,
   .app-wrapper .sidebar:not(.collapsed) { transform: translateX(0); }
-
-  /* Overlay gelap aktif di layar HP saat sidebar terbuka (dikontrol Alpine x-show) */
-  .sidebar-overlay { display: block; }
 
   .main-content,
   .main-content.expanded,
