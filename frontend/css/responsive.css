@@ -49,6 +49,9 @@ button, .btn-primary, .btn-secondary, .btn-success, .btn-danger, .btn-warning { 
   .sidebar.mobile-open,
   .app-wrapper .sidebar:not(.collapsed) { transform: translateX(0); }
 
+  /* Overlay gelap aktif di layar HP saat sidebar terbuka (dikontrol Alpine x-show) */
+  .sidebar-overlay { display: block; }
+
   .main-content,
   .main-content.expanded,
   .content,
