@@ -252,7 +252,9 @@
             <div class="dash-header">
               <h2><i class="fa-solid fa-gauge-high mr-1" :class="theme==='blue' ? 'text-blue-600' : 'text-red-600'"></i>Delivery &amp; Sales Dashboard</h2>
               <div class="dash-subtitle">PT ALVEND READYMIX — Monitoring real-time pengiriman &amp; penjualan</div>
-              <img src="assets/logo.png" alt="ALVEND" class="dash-truck-logo">
+              <!-- Pengaman anti-logo-raksasa: inline style menang atas CSS lama/cache -->
+              <img src="assets/logo.png" alt="ALVEND" class="dash-truck-logo" height="64"
+                   style="height:64px;width:auto;">
             </div>
 
             <!-- Filter periode -->
